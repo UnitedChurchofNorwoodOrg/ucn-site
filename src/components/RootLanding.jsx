@@ -29,7 +29,7 @@ const RootLanding = () => {
 const defaultVerse = scripture.defaultVerse;
 const {
   title,
-  spanishTitle,
+ // spanishTitle,
   statementOfFaith,
   welcomeMessage
 } = hero;
@@ -39,8 +39,9 @@ const {
 } = scripture;
 
 const {
-  english,
-  spanish
+  english
+  //,
+  //spanish
 } = buttons;
 
 const {
@@ -202,8 +203,8 @@ const {
 	logoGlow: {
 	  position: "absolute",
 
-	  width: "140px",
-	  height: "140px",
+	  width: "180px",
+	  height: "180px",
 
 	  borderRadius: "50%",
 
@@ -211,13 +212,13 @@ const {
 	    radial-gradient(
 	      circle,
 	      rgba(255,255,255,1.0) 0%,
-	      rgba(255,255,255,0.92) 24%,
-	      rgba(255,255,255,0.62) 48%,
+	      rgba(255,255,255,0.96) 24%,
+	      rgba(255,255,255,0.72) 48%,
 	      rgba(255,255,255,0.00) 84%
 	    )
 	  `,
 
-	  filter: "blur(10px)",
+	  filter: "blur(12px)",
 
 	  transform: "translateY(-3px)",
 
@@ -510,6 +511,27 @@ const {
         {/* 🌫 OVERLAY */}
         <div style={styles.overlayBg} />
 
+        {/* ❄️ CHRISTMAS SNOW — decorative only; does not block clicks */}
+        <div className="christmas-snow" aria-hidden="true">
+          {Array.from({ length: 48 }, (_, index) => (
+            <span
+              key={index}
+              aria-hidden="true"
+              style={{
+                "--snow-left": `${(index * 37 + 5) % 100}%`,
+                "--snow-size": `${index % 8 === 0 ? 27 + ((index * 3) % 9) : 12 + ((index * 7) % 10)}px`,
+                "--snow-duration": `${13 + ((index * 5) % 12)}s`,
+                "--snow-delay": `${-((index * 3) % 24)}s`
+              }}
+            >❄</span>
+          ))}
+        </div>
+        <div className="christmas-sparkles" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, index) => (
+            <span key={index}>✦</span>
+          ))}
+        </div>
+
         {/* ✨ MAIN CARD */}
         <div style={styles.content}>
 
@@ -571,7 +593,7 @@ const {
                 lineHeight: "1.1"
               }}
             >
-            {spanishTitle}
+           {/* {spanishTitle}*/}
             </div>
 
           </div>
@@ -695,55 +717,60 @@ const {
             "
           >
 
-            {/* 🇺🇸 ENGLISH */}
-           <Link to={english.route}
-              className="w-100 text-decoration-none"
-            >
-              <Button
-                style={styles.buttonPrimary}
-                className="w-100"
+		  {/* 🇺🇸 ENGLISH */}
+		  <Link
+		    to={english.route}
+		    className="w-100 text-decoration-none"
+		  >
+		    <Button
+		      style={styles.buttonPrimary}
+		      className="w-100"
+		      onMouseEnter={() => setHovered("eng")}
+		      onMouseLeave={() => setHovered(null)}
+		      onMouseDown={() => setActive("eng")}
+		      onMouseUp={() => setActive(null)}
+		    >
+		      <div
+		        style={{
+		          display: "flex",
+		          alignItems: "center",
+		          justifyContent: "center",
+		          gap: "14px",
+		          fontSize: "0.98rem",
+		          fontWeight: "700",
+		          color: "#16324f",
+		        }}
+		      >
+		        <span
+		          style={{
+		            transform:
+		              hovered === "eng"
+		                ? "translateX(-4px)"
+		                : "translateX(0px)",
+		            transition: "all 0.25s ease",
+		          }}
+		        >
+		          ←
+		        </span>
 
-                onMouseEnter={() => setHovered("eng")}
-                onMouseLeave={() => setHovered(null)}
+		        <span>{english.text}</span>
 
-                onMouseDown={() => setActive("eng")}
-                onMouseUp={() => setActive(null)}
-              >
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-
-                    fontSize: "0.98rem",
-
-                    fontWeight: "700",
-
-                    color: "#16324f",
-                  }}
-                >
-                  <span>
-                  {english.text}
-                  </span>
-
-                  <span
-                    style={{
-                      transform:
-                        hovered === "eng"
-                          ? "translateX(4px)"
-                          : "translateX(0px)",
-
-                      transition: "all 0.25s ease"
-                    }}
-                  >
-                    →
-                  </span>
-                </div>
-              </Button>
-            </Link>
-
+		        <span
+		          style={{
+		            transform:
+		              hovered === "eng"
+		                ? "translateX(4px)"
+		                : "translateX(0px)",
+		            transition: "all 0.25s ease",
+		          }}
+		        >
+		          →
+		        </span>
+		      </div>
+		    </Button>
+		  </Link>
             {/* 🇪🇸 SPANISH */}
-           <Link to={spanish.route}
+          {/*  <Link to={spanish.route}
               className="w-100 text-decoration-none"
             >
               <Button
@@ -787,7 +814,7 @@ const {
                   </span>
                 </div>
               </Button>
-            </Link>
+            </Link> */}
           </div>
 		  
 		
@@ -1037,7 +1064,7 @@ const {
 		                fontWeight: "500",
 		              }}
 		            >
-		              Support our English Ministry
+		              Support our Church Ministry
 		            </div>
 		          </div>
 
@@ -1054,6 +1081,7 @@ const {
 		      </Button>
 
 		      {/* Spanish Giving */}
+			  {/*}
 		      <Button
 		        href="https://givebutter.com/iglesiacristianadenorwood"
 		        target="_blank"
@@ -1107,6 +1135,7 @@ const {
 		          </span>
 		        </div>
 		      </Button>
+			  */}
 
 			  {/* English Ministry - Helping Hands */}
 			  <Button
@@ -1261,7 +1290,74 @@ const {
               transform: scale(1);
             }
           }
-		  @keyframes logoPulse {
+		            .christmas-snow {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+          }
+
+          .christmas-snow span {
+            position: absolute;
+            top: -30px;
+            left: var(--snow-left);
+            width: auto;
+            height: auto;
+            color: rgba(255, 255, 255, 0.94);
+            font-family: Georgia, serif;
+            font-size: var(--snow-size, 15px);
+            line-height: 1;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.95), 0 0 12px rgba(220, 239, 255, 0.72);
+            opacity: 0.88;
+            animation: christmasSnow var(--snow-duration) linear var(--snow-delay) infinite;
+            will-change: transform;
+          }
+
+          .christmas-snow span:nth-child(3n) {
+            opacity: 0.68;
+          }
+
+          .christmas-sparkles {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+          }
+
+          .christmas-sparkles span {
+            position: absolute;
+            color: #ffe6a3;
+            font-size: 15px;
+            text-shadow: 0 0 8px rgba(255, 220, 145, 0.95), 0 0 18px rgba(255, 220, 145, 0.65);
+            animation: christmasTwinkle 2.2s ease-in-out infinite;
+          }
+          .christmas-sparkles span:nth-child(1) { left: 8%; top: 18%; animation-delay: -0.4s; }
+          .christmas-sparkles span:nth-child(2) { left: 89%; top: 22%; font-size: 12px; animation-delay: -1.2s; }
+          .christmas-sparkles span:nth-child(3) { left: 14%; top: 79%; font-size: 12px; animation-delay: -0.8s; }
+          .christmas-sparkles span:nth-child(4) { left: 83%; top: 77%; animation-delay: -1.6s; }
+          .christmas-sparkles span:nth-child(5) { left: 50%; top: 8%; font-size: 11px; animation-delay: -1s; }
+
+          @keyframes christmasSnow {
+            0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+            50% { transform: translate3d(24px, 52vh, 0) rotate(180deg); }
+            100% { transform: translate3d(-18px, 110vh, 0) rotate(360deg); }
+          }
+
+          @keyframes christmasTwinkle {
+            0%, 100% { opacity: 0.72; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.12); }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .christmas-snow span,
+            .christmas-sparkles span {
+              animation: none !important;
+            }
+          }
+
+@keyframes logoPulse {
 		    0% {
 		      transform: translateY(-3px) scale(1);
 		      opacity: 0.85;
