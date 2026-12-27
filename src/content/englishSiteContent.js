@@ -80,7 +80,7 @@ const englishSiteContent = {
    */
   newsTicker: {
     items: [     
-	 "⛪Christmas Service - December 24 - 7:00 PM",
+	 /*"⛪Christmas Service - December 24 - 7:00 PM",*/
       "⛪ Sunday Worship Service - 11:00 AM",
      /* "⛪ Servicio en español - Domingo 12:00 Noon",*/
 	  "📖 Bible Study - Wednesday 7:00 PM",
