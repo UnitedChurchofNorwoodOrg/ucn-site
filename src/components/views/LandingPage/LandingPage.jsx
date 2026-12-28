@@ -122,11 +122,11 @@ const LandingPage = () => {
 			    <img
 			      src={
 			        process.env.PUBLIC_URL +
-			        "/images/UNCLogoTrans.png"
+			        "/images/SteveShareLogo.png"
 			      }
 			      alt="UCN Logo"
 			      style={{
-			        height: "80px",
+			        height: "280px",
 			        marginBottom: "10px",
 			        display: "block",
 			        marginLeft: "auto",
@@ -140,11 +140,11 @@ const LandingPage = () => {
 			        marginBottom: "5px",
 			      }}
 			    >
-			      {landingPage.header.title}
+			    {/*}  {landingPage.header.title}*/}
 			    </h2>
 
 			    <p className="text-muted mb-0">
-			      {landingPage.header.subtitle}
+			     {/*} {landingPage.header.subtitle}*/}
 			    </p>
 			  </div>
 			</Link>

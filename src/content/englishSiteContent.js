@@ -81,7 +81,7 @@ const englishSiteContent = {
   newsTicker: {
     items: [     
 	 /*"⛪Christmas Service - December 24 - 7:00 PM",*/
-      "⛪ Sunday Worship Service - 11:00 AM",
+      "⛪ Sunday Worship Service - 10:00 AM",
      /* "⛪ Servicio en español - Domingo 12:00 Noon",*/
 	  "📖 Bible Study - Wednesday 7:00 PM",
 	  "📖 Prayer Service - Wednesday 10:00 AM",	 
@@ -148,7 +148,7 @@ const englishSiteContent = {
       "We are committed to sharing God's love and grace as revealed in the Bible and through His Son, our Lord and Savior, Jesus Christ.",
 	intro2:
 	       "We invite you to join us in worship and fellowship as we share God’s love and grace together.",
-    serviceTime1: "⛪ Sunday Worship at 11:00 AM",
+    serviceTime1: "⛪ Sunday Worship at 10:00 AM",
 	/*serviceTime2: "⛪ 10:00 AM",
 	serviceTime3: "⛪ Spanish: 12:00 Noon",*/
 

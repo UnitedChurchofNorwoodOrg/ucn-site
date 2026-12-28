@@ -235,7 +235,7 @@ const {
     logo: {
       position: "relative",
 
-      height: "88px",
+      height: "400px",
       width: "auto",
 
       display: "block",
@@ -541,7 +541,7 @@ const {
             <div style={styles.logoGlow} />
 
             <img
-              src={process.env.PUBLIC_URL + "/images/UNCLogoTrans1.png"}
+              src={process.env.PUBLIC_URL + "/images/SteveShareLogo.png"}
               alt="Church Logo"
               style={styles.logo}
             />
@@ -572,7 +572,7 @@ const {
 		      `
 		    }}
 		  >
-		   {title}
+		 {/*  {title} */}
 		  </div>
 
             <div
@@ -582,7 +582,7 @@ const {
 
                 fontSize: "1.38rem",
 
-                fontWeight: "400",
+                fontWeight: "300",
 
                 fontStyle: "italic",
 
@@ -594,7 +594,8 @@ const {
               }}
             >
            {/* {spanishTitle}*/}
-            </div>
+		
+           </div>
 
           </div>
 
